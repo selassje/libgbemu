@@ -10,7 +10,7 @@ TEST_CASE("GameBoy::create rejects a too-small ROM", "[GameBoy]")
   std::vector<std::uint8_t> rom(gbemu::MIN_ROM_SIZE - 1, 0);
   gbemu::GameBoy gb{};
 
-  auto result = gb.loadRom(rom);
+  const auto result = gb.loadRom(rom);
 
   REQUIRE_FALSE(result.has_value());
 }
@@ -22,7 +22,7 @@ TEST_CASE("GameBoy::create rejects a ROM size that isn't a multiple of the "
   std::vector<std::uint8_t> rom(gbemu::ROM_BANK_SIZE + 1, 0);
   gbemu::GameBoy gb{};
 
-  auto result = gb.loadRom(rom);
+  const auto result = gb.loadRom(rom);
 
   REQUIRE_FALSE(result.has_value());
 }
@@ -32,7 +32,7 @@ TEST_CASE("GameBoy::create accepts a minimally-sized ROM", "[GameBoy]")
   std::vector<std::uint8_t> rom(gbemu::ROM_BANK_SIZE, 0);
   gbemu::GameBoy gb{};
 
-  auto result = gb.loadRom(rom);
+  const auto result = gb.loadRom(rom);
 
   REQUIRE(result.has_value());
 }
@@ -42,7 +42,7 @@ TEST_CASE("GameBoy::reset() re-stabilizes to the same image", "[GameBoy]")
   auto rom = readFile(std::filesystem::path(DMG_ACID2_DIR) / "dmg-acid2.gb");
   gbemu::GameBoy gb{};
 
-  auto result = gb.loadRom(rom);
+  const auto result = gb.loadRom(rom);
   REQUIRE(result.has_value());
 
   constexpr int framesToStabilize = 120;
@@ -64,13 +64,13 @@ TEST_CASE("GameBoy::setMode() re-stabilizes to the same image", "[GameBoy]")
   auto rom = readFile(std::filesystem::path(DMG_ACID2_DIR) / "dmg-acid2.gb");
   gbemu::GameBoy gb{ gbemu::Mode::Cgb };
 
-  auto result = gb.loadRom(rom);
+  const auto result = gb.loadRom(rom);
   REQUIRE(result.has_value());
 
   constexpr int framesToStabilize = 120;
   stabilizeAndGetFrame(gb, framesToStabilize);
 
-  auto setModeResult = gb.setMode(gbemu::Mode::Dmg);
+  const auto setModeResult = gb.setMode(gbemu::Mode::Dmg);
   REQUIRE(setModeResult.has_value());
 
   const auto frame = stabilizeAndGetFrame(gb, framesToStabilize);
@@ -90,7 +90,7 @@ TEST_CASE("GameBoy::create rejects a CGB-required cartridge forced to Dmg",
   auto rom = readFile(std::filesystem::path(CGB_ACID2_DIR) / "cgb-acid2.gbc");
   gbemu::GameBoy gb{ gbemu::Mode::Dmg };
 
-  auto result = gb.loadRom(rom);
+  const auto result = gb.loadRom(rom);
 
   REQUIRE_FALSE(result.has_value());
 }
@@ -104,7 +104,7 @@ TEST_CASE("GameBoy::setMode() rejects a CGB-required cartridge forced to "
   gbemu::GameBoy gb{ gbemu::Mode::Auto };
   REQUIRE(gb.loadRom(cgbRom).has_value());
 
-  auto setModeResult = gb.setMode(gbemu::Mode::Dmg);
+  const auto setModeResult = gb.setMode(gbemu::Mode::Dmg);
 
   REQUIRE_FALSE(setModeResult.has_value());
   REQUIRE(gb.getMode() == gbemu::Mode::Auto);
@@ -118,7 +118,7 @@ TEST_CASE("GameBoy::setMode() rejects changing mode before any ROM is loaded",
 {
   gbemu::GameBoy gb{ gbemu::Mode::Auto };
 
-  auto setModeResult = gb.setMode(gbemu::Mode::Dmg);
+  const auto setModeResult = gb.setMode(gbemu::Mode::Dmg);
 
   REQUIRE_FALSE(setModeResult.has_value());
   REQUIRE(gb.getMode() == gbemu::Mode::Auto);

@@ -1497,11 +1497,13 @@ Cpu::runNextInstruction()
       const auto c = m_BC & 0xFFU;
       const auto d = m_DE >> 8U;
       const auto e = m_DE & 0xFFU;
-      const std::array<char, 5> flagsStr = { (f & 0x80U) != 0U ? 'Z' : 'z',
-                                             (f & 0x40U) != 0U ? 'N' : 'n',
-                                             (f & 0x20U) != 0U ? 'H' : 'h',
-                                             (f & 0x10U) != 0U ? 'C' : 'c',
-                                             '\0' };
+      const std::array<char, 5> flagsStr = {
+        (f & 0x80U) != 0U ? 'Z' : 'z',
+        (f & 0x40U) != 0U ? 'N' : 'n',
+        (f & 0x20U) != 0U ? 'H' : 'h',
+        (f & 0x10U) != 0U ? 'C' : 'c',
+        '\0',
+      };
       std::cerr << std::uppercase << std::hex << std::setw(4)
                 << std::setfill('0') << m_PC << "  op=" << std::setw(2)
                 << static_cast<unsigned>(opcodeByte) << "  A:" << std::setw(2)

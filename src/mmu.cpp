@@ -559,8 +559,10 @@ Mmu::writeByte(std::uint16_t address, std::uint8_t value)
   // Starts a new transfer, restarting any one already in progress - matches
   // real hardware.
   if (address == regs::OAM_DMA) {
-    m_dmaState = DmaState{ .sourceBase = static_cast<std::uint16_t>(
-                             static_cast<unsigned>(value) << 8U) };
+    m_dmaState = DmaState{
+      .sourceBase =
+        static_cast<std::uint16_t>(static_cast<unsigned>(value) << 8U),
+    };
   }
 
   // CGB-only: selects which VRAM bank 0x8000-0x9FFF maps to. Ignored on

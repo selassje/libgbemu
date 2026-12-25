@@ -15,11 +15,9 @@ static constexpr std::uint16_t RTC_DH = 0x4;
 // bit (0), halt (6), and day-carry (7) bits. Writes to the remaining bits
 // are ignored and always read back as 0. Indexed the same way as
 // m_rtcRegisters/RTC_S../RTC_DH above.
-static constexpr std::array<std::uint8_t, 5> REGISTER_MASKS = { 0x3F,
-                                                                0x3F,
-                                                                0x1F,
-                                                                0xFF,
-                                                                0xC1 };
+static constexpr std::array<std::uint8_t, 5> REGISTER_MASKS = {
+  0x3F, 0x3F, 0x1F, 0xFF, 0xC1,
+};
 
 namespace {
 // Advances one seconds/minutes/hours counter by a tick and reports whether

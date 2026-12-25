@@ -81,7 +81,7 @@
     auto reference = readFile(referenceRgbPath);                               \
     gbemu::GameBoy gb{ mode };                                                 \
                                                                                \
-    auto result = gb.loadRom(rom);                                             \
+    const auto result = gb.loadRom(rom);                                       \
     REQUIRE(result.has_value());                                               \
                                                                                \
     const auto frame = stabilizeAndGetFrame(gb, framesToStabilize);            \

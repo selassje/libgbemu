@@ -13,12 +13,14 @@ constexpr std::uint16_t FRAME_SEQUENCER_BIT_MASK = 0b0001'0000'0000'0000U;
 // one full 8-step cycle read left to right, 1 = high, 0 = low. Duty 3 is
 // the exact element-wise complement of duty 1 (25% and 75% are
 // complementary duty cycles), a useful sanity check on these values.
-constexpr std::array<std::array<std::uint8_t, 8>, 4> DUTY_CYCLES = { {
-  { 0, 0, 0, 0, 0, 0, 0, 1 }, // 12.5%
-  { 1, 0, 0, 0, 0, 0, 0, 1 }, // 25%
-  { 1, 0, 0, 0, 0, 1, 1, 1 }, // 50%
-  { 0, 1, 1, 1, 1, 1, 1, 0 }, // 75%
-} };
+constexpr std::array<std::array<std::uint8_t, 8>, 4> DUTY_CYCLES = {
+  {
+    { 0, 0, 0, 0, 0, 0, 0, 1 }, // 12.5%
+    { 1, 0, 0, 0, 0, 0, 0, 1 }, // 25%
+    { 1, 0, 0, 0, 0, 1, 1, 1 }, // 50%
+    { 0, 1, 1, 1, 1, 1, 1, 0 }, // 75%
+  },
+};
 
 }
 
@@ -912,9 +914,9 @@ Apu::NoiseChannel::runNextTCycle()
     // NR43 bits 2-0 look up a base divisor here (0 meaning 8, i.e. 0.5x
     // the divisor-1 rate); bits 7-4 (clockShift) then left-shift that
     // further - see the class comment on NR43's own frequency formula.
-    static constexpr std::array<std::uint16_t, 8> divisorTable = { 8,  16, 32,
-                                                                   48, 64, 80,
-                                                                   96, 112 };
+    static constexpr std::array<std::uint16_t, 8> divisorTable = {
+      8, 16, 32, 48, 64, 80, 96, 112,
+    };
     // See PulseChannel::runNextTCycle()'s comment on the -1: this branch
     // is itself the Nth tick of the period, so reloading to N-1 (not N)
     // is what makes exactly N ticks elapse per period.

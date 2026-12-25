@@ -18,7 +18,8 @@ export inline constexpr std::size_t ROM_BANK_SIZE = 0x4000;
 // bits 0-3 of the directional-key group, A/B/Select/Start occupy bits 0-3
 // of the button-key group - stored here shifted into one uint8_t (buttons
 // in the upper nibble) so both groups fit in a single m_buttonState byte.
-export enum class Button : std::uint8_t {
+export enum class Button : std::uint8_t
+{
   Right,
   Left,
   Up,
@@ -26,7 +27,7 @@ export enum class Button : std::uint8_t {
   A,
   B,
   Select,
-  Start
+  Start,
 };
 
 #ifdef ENABLE_TESTS

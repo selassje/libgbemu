@@ -103,7 +103,7 @@ TEST_CASE("GameBoy::loadState() rejects a bad magic or version mismatch",
   REQUIRE(gb.loadRom(rom).has_value());
 
   const std::array<std::uint8_t, 8> wrongMagic{
-    'N', 'O', 'P', 'E', 0, 0, 0, 0
+    'N', 'O', 'P', 'E', 0, 0, 0, 0,
   };
   const auto badMagicResult = gb.loadState(wrongMagic);
   REQUIRE_FALSE(badMagicResult.has_value());

@@ -40,9 +40,7 @@
       "inherits": "dev_windows",
       "generator": "Ninja",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Debug",
-        "CMAKE_EXPERIMENTAL_CXX_IMPORT_STD": "f35a9ac6-8463-4d38-8eec-5d6008153e7d",
-        "CMAKE_CXX_MODULE_STD": "ON"
+        "CMAKE_BUILD_TYPE": "Debug"
       }
     },
     {
@@ -59,7 +57,6 @@
       "toolchainFile": "${sourceDir}/builds/dev_ninja_clang/generators/conan_toolchain.cmake",
       "binaryDir": "${sourceDir}/builds/dev_ninja_clang/build",
       "cacheVariables": {
-        "CMAKE_CXX_MODULE_STD": "OFF",
         "CMAKE_TRY_COMPILE_CONFIGURATION": "Debug"
       },
       "environment": {
@@ -116,9 +113,7 @@
       "toolchainFile": "${sourceDir}/builds/dev_ninja_gcc/generators/conan_toolchain.cmake",
       "binaryDir": "${sourceDir}/builds/dev_ninja_gcc/build",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Debug",
-        "CMAKE_EXPERIMENTAL_CXX_IMPORT_STD": "f35a9ac6-8463-4d38-8eec-5d6008153e7d",
-        "CMAKE_CXX_MODULE_STD": "ON"
+        "CMAKE_BUILD_TYPE": "Debug"
       },
       "environment": {
         "CXX": "g++",
@@ -144,8 +139,6 @@
       "binaryDir": "${sourceDir}/builds/dev_ninja_clang_linux/build",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
-        "CMAKE_EXPERIMENTAL_CXX_IMPORT_STD": "f35a9ac6-8463-4d38-8eec-5d6008153e7d",
-        "CMAKE_CXX_MODULE_STD": "ON",
         "ENABLE_LIBCXX": "ON",
         "CMAKE_CXX_FLAGS": "-stdlib=libc++"
       },
@@ -203,9 +196,7 @@
       "toolchainFile": "${sourceDir}/builds/release_ninja_gcc/generators/conan_toolchain.cmake",
       "binaryDir": "${sourceDir}/builds/release_ninja_gcc/build",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release",
-        "CMAKE_EXPERIMENTAL_CXX_IMPORT_STD": "f35a9ac6-8463-4d38-8eec-5d6008153e7d",
-        "CMAKE_CXX_MODULE_STD": "ON"
+        "CMAKE_BUILD_TYPE": "Release"
       },
       "environment": {
         "CXX": "g++",
@@ -221,8 +212,6 @@
       "binaryDir": "${sourceDir}/builds/release_ninja_clang_linux/build",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
-        "CMAKE_EXPERIMENTAL_CXX_IMPORT_STD": "f35a9ac6-8463-4d38-8eec-5d6008153e7d",
-        "CMAKE_CXX_MODULE_STD": "ON",
         "ENABLE_LIBCXX": "ON",
         "CMAKE_CXX_FLAGS": "-stdlib=libc++"
       },
@@ -253,9 +242,7 @@
       "toolchainFile": "${sourceDir}/builds/release_ninja_msvc/generators/conan_toolchain.cmake",
       "binaryDir": "${sourceDir}/builds/release_ninja_msvc/build",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release",
-        "CMAKE_EXPERIMENTAL_CXX_IMPORT_STD": "f35a9ac6-8463-4d38-8eec-5d6008153e7d",
-        "CMAKE_CXX_MODULE_STD": "ON"
+        "CMAKE_BUILD_TYPE": "Release"
       }
     },
     {
@@ -267,8 +254,6 @@
       "binaryDir": "${sourceDir}/builds/release_ninja_clang/build",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
-        "CMAKE_EXPERIMENTAL_CXX_IMPORT_STD": "f35a9ac6-8463-4d38-8eec-5d6008153e7d",
-        "CMAKE_CXX_MODULE_STD": "OFF",
         "CMAKE_TRY_COMPILE_CONFIGURATION": "Release"
       },
       "environment": {
@@ -283,9 +268,7 @@
       "generator": "Visual Studio 18 2026",
       "toolchainFile": "${sourceDir}/builds/dev_vs_msvc/generators/conan_toolchain.cmake",
       "cacheVariables": {
-        "CMAKE_CONFIGURATION_TYPES": "Debug",
-        "CMAKE_EXPERIMENTAL_CXX_IMPORT_STD": "f35a9ac6-8463-4d38-8eec-5d6008153e7d",
-        "CMAKE_CXX_MODULE_STD": "OFF"
+        "CMAKE_CONFIGURATION_TYPES": "Debug"
       },
       "binaryDir": "${sourceDir}/builds/dev_vs_msvc/build"
     },
@@ -306,9 +289,7 @@
       "generator": "Visual Studio 18 2026",
       "toolchainFile": "${sourceDir}/builds/release_vs_msvc/generators/conan_toolchain.cmake",
       "cacheVariables": {
-        "CMAKE_CONFIGURATION_TYPES": "Release",
-        "CMAKE_EXPERIMENTAL_CXX_IMPORT_STD": "f35a9ac6-8463-4d38-8eec-5d6008153e7d",
-        "CMAKE_CXX_MODULE_STD": "OFF"
+        "CMAKE_CONFIGURATION_TYPES": "Release"
       },
       "binaryDir": "${sourceDir}/builds/release_vs_msvc/build"
     }

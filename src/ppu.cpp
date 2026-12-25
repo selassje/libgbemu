@@ -16,12 +16,14 @@ constexpr std::uint8_t VBLANK_INTERRUPT_BIT = 0x01;
 constexpr std::uint8_t FIRST_VBLANK_SCANLINE = LAST_VISIBLE_SCANLINE + 1;
 constexpr std::uint8_t LCD_ENABLE_BIT = 0x80;
 
-constexpr std::array<std::array<std::uint8_t, 3>, 4> DMG_PALETTE = { {
-  { 0xFF, 0xFF, 0xFF },
-  { 0xAA, 0xAA, 0xAA },
-  { 0x55, 0x55, 0x55 },
-  { 0x00, 0x00, 0x00 },
-} };
+constexpr std::array<std::array<std::uint8_t, 3>, 4> DMG_PALETTE = {
+  {
+    { 0xFF, 0xFF, 0xFF },
+    { 0xAA, 0xAA, 0xAA },
+    { 0x55, 0x55, 0x55 },
+    { 0x00, 0x00, 0x00 },
+  },
+};
 
 std::array<std::uint8_t, 3>
 cgbColorToRgb(std::uint16_t color)
@@ -37,9 +39,11 @@ cgbColorToRgb(std::uint16_t color)
                                      (component5 >> expandHighShift));
   };
   const auto unsignedColor = static_cast<unsigned>(color);
-  return { expand((unsignedColor >> redShift) & componentMask),
-           expand((unsignedColor >> greenShift) & componentMask),
-           expand((unsignedColor >> blueShift) & componentMask) };
+  return {
+    expand((unsignedColor >> redShift) & componentMask),
+    expand((unsignedColor >> greenShift) & componentMask),
+    expand((unsignedColor >> blueShift) & componentMask),
+  };
 }
 
 }
@@ -54,9 +58,9 @@ Ppu::Fetcher::checkForObject()
   }
 
   if (!m_objectPending) {
-    auto objects =
+    const auto objects =
       std::span{ m_ppu.get().m_objects }.first(m_ppu.get().m_objectCount);
-    auto it = std::ranges::find_if(objects, [&](const auto& object) {
+    const auto it = std::ranges::find_if(objects, [&](const auto& object) {
       const auto scxRemaining =
         static_cast<int>(m_ppu.get().m_scx3LowBits) -
         static_cast<int>(m_ppu.get().m_scxDiscardedCount);
@@ -130,7 +134,7 @@ Ppu::Fetcher::runNextTCycle()
   constexpr std::uint16_t tileDataBlock1 = 0x8800;
   constexpr std::uint16_t tileDataBlock2 = 0x9000;
 
-  const auto pushTileRowToFifo = [this]() {
+  const auto pushTileRowToFifo = [this] {
     if (m_rowPushed || !m_ppu.get().m_bgWndFifo.empty()) {
       return false;
     }
@@ -155,7 +159,7 @@ Ppu::Fetcher::runNextTCycle()
     return true;
   };
 
-  const auto mergeObjectRowIntoFifo = [this]() {
+  const auto mergeObjectRowIntoFifo = [this] {
     constexpr std::uint8_t xFlipMask = 0x20;
     constexpr std::uint8_t dmgPaletteMask = 0x10;
     constexpr std::uint8_t cgbPaletteMask = 0x07;
@@ -179,11 +183,11 @@ Ppu::Fetcher::runNextTCycle()
       const auto colorIndex = static_cast<std::uint8_t>(
         (((static_cast<unsigned>(m_tileDataHigh) >> bit) & 1U) << 1U) |
         ((static_cast<unsigned>(m_tileDataLow) >> bit) & 1U));
-      pixels.at(i) = { colorIndex,
-                       palette,
-                       m_currentObject.xPos,
-                       m_currentObject.oamIndex,
-                       behindBackground };
+      pixels.at(i) = {
+        colorIndex,           palette,
+        m_currentObject.xPos, m_currentObject.oamIndex,
+        behindBackground,
+      };
     }
 
     auto& objFifo = m_ppu.get().m_objFifo;
@@ -216,7 +220,7 @@ Ppu::Fetcher::runNextTCycle()
         const auto lcdcBit3 = (lcdc & 0x08U) != 0;
         const auto lcdcBit6 = (lcdc & 0x40U) != 0;
         const auto isWindow = (m_mode == Mode::Window);
-        const std::uint16_t tileMapBaseAddress = [&]() -> std::uint16_t {
+        const std::uint16_t tileMapBaseAddress = [&] -> std::uint16_t {
           if ((isWindow && lcdcBit6) || (!isWindow && lcdcBit3)) {
             return 0x9C00;
           }
@@ -224,7 +228,7 @@ Ppu::Fetcher::runNextTCycle()
         }();
 
         const auto& [tileX,
-                     tileY] = [&]() -> std::pair<std::uint8_t, std::uint8_t> {
+                     tileY] = [&] -> std::pair<std::uint8_t, std::uint8_t> {
           if (m_mode == Mode::Window) {
             return { static_cast<std::uint8_t>(m_tileX % 32),
                      static_cast<std::uint8_t>(m_Y % 256) };
@@ -602,8 +606,9 @@ Ppu::handleOAMSearch()
     const auto attributes = m_mmu.get().readByte(oamAddress + 3);
     const unsigned scanlinePlus16 = static_cast<unsigned>(m_scanline) + 16;
     if (scanlinePlus16 >= yPos && scanlinePlus16 < yPos + objectHeight) {
-      m_objects.at(m_objectCount) = { oamIndex,  yPos,       xPos,
-                                      tileIndex, attributes, false };
+      m_objects.at(m_objectCount) = {
+        oamIndex, yPos, xPos, tileIndex, attributes, false,
+      };
       ++m_objectCount;
     }
   }

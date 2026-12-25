@@ -60,7 +60,7 @@ sameSuiteFibonacciPass()
 {
   return {
     static_cast<char>(3),  static_cast<char>(5),  static_cast<char>(8),
-    static_cast<char>(13), static_cast<char>(21), static_cast<char>(34)
+    static_cast<char>(13), static_cast<char>(21), static_cast<char>(34),
   };
 }
 
