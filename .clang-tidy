@@ -18,6 +18,7 @@ Checks: "*,
          -readability-redundant-declaration,
          -misc-include-cleaner,
          -google-readability-todo,
+         -bugprone-std-exception-baseclass,
          "
 CheckOptions:
   misc-non-private-member-variables-in-classes.IgnorePublicMemberVariables: true
